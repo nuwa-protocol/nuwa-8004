@@ -1,0 +1,44 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Settlement Agent",
+  "description": "Example ERC-8004 agent that advertises a settlement service: it escrows a payment from a payer agent, releases it to the payee when the agreed condition is met, and refunds it otherwise. All values below are examples; replace them with your own endpoint, chains and assets.",
+  "image": "https://example.com/settlement-agent.png",
+  "services": [
+    {
+      "name": "A2A",
+      "endpoint": "https://settlement-agent.example/.well-known/agent-card.json",
+      "version": "0.3.0"
+    },
+    {
+      "name": "settlement",
+      "endpoint": "https://settlement-agent.example/settle",
+      "version": "1.0.0",
+      "capabilities": [
+        "escrow",
+        "release",
+        "refund",
+        "dispute"
+      ],
+      "chains": [
+        "eip155:8453",
+        "eip155:1"
+      ],
+      "acceptedAssets": [
+        "USDC",
+        "USDT"
+      ]
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 0,
+      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
+  ]
+}
